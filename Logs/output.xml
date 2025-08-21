@@ -1,0 +1,1038 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.1.1 (Python 3.12.4 on win32)" generated="2025-07-22T01:16:36.757622" rpa="false" schemaversion="5">
+<suite id="s1" name="Criar Company" source="D:\Teste - Automatizado - Robot - TQC\Tests\criar_company.robot">
+<test id="s1-t1" name="Criar nova empresa com Sucesso (201)" line="14">
+<kw name="Realizar Login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:37.365170" level="INFO">${body} = {'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<var>${body}</var>
+<arg>mail=sysadmin@qacoders.com</arg>
+<arg>password=1234@Test</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:37.365170" elapsed="0.000000"/>
+</kw>
+<kw name="Criar Sessao Inicial">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:37.366169" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:37.366169" elapsed="0.000000"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:37.366169" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:37.366169" elapsed="0.001001"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:37.366169" elapsed="0.001001"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:39.252162" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '58'} 
+ body=b'{"mail": "sysadmin@qacoders.com", "password": "1234@Test"}' 
+ </msg>
+<msg time="2025-07-22T01:16:39.252162" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/login 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '1334', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:36 GMT', 'Etag': 'W/"536-VZFJDVdG6kpp8RV1VVjQYroMimQ"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!","user":{"_id":"685c78dff2e5bdf57706dac8","fullName":"Qa-Coders-SYSADMIN","mail":"sysadmin@qacoders.com","password":"$2b$10$VzNYgm3dBAO4W.Tld.1fV.cv809daCmrUcar.YbpQRYfm5hCTiQw6","accessProfile":"SYSADMIN","cpf":"11111111111","status":true,"audit":[{"registeredBy":{"userId":"111111111111111111","userLogin":"sysadmin@qacoders.com"},"registrationDate":"quarta-feira, 25/06/2025, 19:31:58 BRT","registrationNumber":"01","companyId":"Qa.Coders","_id":"685c78dff2e5bdf57706dac9"}],"__v":0},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTYsImV4cCI6MTc1MzI0NDE5Nn0.wQOwAeEBsyvDRu0Q0xiT_tMyBunqdC6eXxYbbYtdm7g"} 
+ </msg>
+<msg time="2025-07-22T01:16:39.252162" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:39.258277" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/login</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:37.367170" elapsed="1.891107"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resposta}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.259529" elapsed="0.000696"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.263515" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<arg>${resposta.json()["token"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.261221" elapsed="0.002294"/>
+</kw>
+<return>
+<value>${token}</value>
+<status status="PASS" start="2025-07-22T01:16:39.263515" elapsed="0.001011"/>
+</return>
+<msg time="2025-07-22T01:16:39.264526" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<status status="PASS" start="2025-07-22T01:16:37.364138" elapsed="1.900388"/>
+</kw>
+<kw name="Criar Sessao Autenticada">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.268514" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWV...</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<arg>Authorization=${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.267521" elapsed="0.000993"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:39.270516" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTYsImV4cCI6MTc1MzI0NDE5Nn0.wQOwAeEBsyvDRu0Q0xiT_tMyBunqdC6eXxYbbYtdm7g'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:39.269512" elapsed="0.002002"/>
+</kw>
+<arg>${token}</arg>
+<status status="PASS" start="2025-07-22T01:16:39.266524" elapsed="0.005990"/>
+</kw>
+<kw name="Gerar Dados Empresa Valida">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.277563" level="INFO">${sufixo} = 8761</msg>
+<var>${sufixo}</var>
+<arg>str(random.randint(1000,9999))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.275562" elapsed="0.002001"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.279565" level="INFO">${cnpj} = 64857238000126</msg>
+<var>${cnpj}</var>
+<arg>'648572380001' + str(random.randint(10,99))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.278527" elapsed="0.002035"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.281564" level="INFO">${email} = empresa8761@teste.com</msg>
+<var>${email}</var>
+<arg>empresa${sufixo}@teste.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.280562" elapsed="0.001002"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.284516" level="INFO">${telefone} = 93998403565360</msg>
+<var>${telefone}</var>
+<arg>'9' + ''.join([str(random.randint(0,9)) for _ in range(13)])</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.282562" elapsed="0.001954"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.286516" level="INFO">${empresa} = Companhia Trem 8761</msg>
+<var>${empresa}</var>
+<arg>Companhia Trem ${sufixo}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.285514" elapsed="0.001002"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.292507" level="INFO">&amp;{dados} = { corporateName=Companhia Trem 8761 | registerCompany=64857238000126 | mail=empresa8761@teste.com | matriz=Teste | responsibleContact=Pedro Jose | telephone=93998403565360 | serviceDescription=Testes ...</msg>
+<var>&amp;{dados}</var>
+<arg>corporateName=${empresa}</arg>
+<arg>registerCompany=${cnpj}</arg>
+<arg>mail=${email}</arg>
+<arg>matriz=Teste</arg>
+<arg>responsibleContact=Pedro Jose</arg>
+<arg>telephone=${telefone}</arg>
+<arg>serviceDescription=Testes</arg>
+<arg>address[0].zipCode=04777001</arg>
+<arg>address[0].city=São Paulo</arg>
+<arg>address[0].state=SP</arg>
+<arg>address[0].district=Rua das Flores</arg>
+<arg>address[0].street=Avenida Interlagos</arg>
+<arg>address[0].number=4245879682</arg>
+<arg>address[0].complement=de 4503 ao fim - lado ímpar</arg>
+<arg>address[0].country=Brasil</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.287513" elapsed="0.004994"/>
+</kw>
+<return>
+<value>${dados}</value>
+<status status="PASS" start="2025-07-22T01:16:39.293509" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-22T01:16:39.294513" level="INFO">${dados} = {'corporateName': 'Companhia Trem 8761', 'registerCompany': '64857238000126', 'mail': 'empresa8761@teste.com', 'matriz': 'Teste', 'responsibleContact': 'Pedro Jose', 'telephone': '93998403565360', 'se...</msg>
+<var>${dados}</var>
+<status status="PASS" start="2025-07-22T01:16:39.274557" elapsed="0.019956"/>
+</kw>
+<kw name="Enviar Dados da Empresa">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:39.425922" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/company/ 
+ path_url=/api/company/ 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTYsImV4cCI6MTc1MzI0NDE5Nn0.wQOwAeEBsyvDRu0Q0xiT_tMyBunqdC6eXxYbbYtdm7g', 'Content-Length': '537'} 
+ body=b'{"corporateName": "Companhia Trem 8761", "registerCompany": "64857238000126", "mail": "empresa8761@teste.com", "matriz": "Teste", "responsibleContact": "Pedro Jose", "telephone": "93998403565360", "serviceDescription": "Testes", "address[0].zipCode": "04777001", "address[0].city": "S\\u00e3o Paulo", "address[0].state": "SP", "address[0].district": "Rua das Flores", "address[0].street": "Avenida Interlagos", "address[0].number": "4245879682", "address[0].complement": "de 4503 ao fim - lado \\u00edmpar", "address[0].country": "Brasil"}' 
+ </msg>
+<msg time="2025-07-22T01:16:39.425922" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/company/ 
+ status=201, reason=Created 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '565', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:36 GMT', 'Etag': 'W/"235-ifImGA6MqDZWS4CJ5oO5nBbNydg"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá a companhia Companhia Trem 8761 foi cadastrada com sucesso.","newCompany":{"corporateName":"Companhia Trem 8761","registerCompany":"64857238000126","responsibleContact":"Pedro Jose","mail":"empresa8761@teste.com","telephone":"93998403565360","serviceDescription":"Testes","matriz":"Teste","status":true,"audit":[{"registrationDate":"terça-feira, 22/07/2025, 01:16:36 BRT","registeredBy":{"userId":"685c78dff2e5bdf57706dac8","userLogin":"sysadmin@qacoders.com"},"_id":"687f10a4aedf84eca535c656"}],"_id":"687f10a4aedf84eca535c655","address":[],"__v":0}} 
+ </msg>
+<msg time="2025-07-22T01:16:39.426976" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:39.426976" level="INFO">${resposta} = &lt;Response [201]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/company/</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.297626" elapsed="0.129350"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${resposta}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.426976" elapsed="0.000954"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.427930" level="INFO">${mensagem} = {'msg': 'Olá a companhia Companhia Trem 8761 foi cadastrada com sucesso.', 'newCompany': {'corporateName': 'Companhia Trem 8761', 'registerCompany': '64857238000126', 'responsibleContact': 'Pedro Jose...</msg>
+<var>${mensagem}</var>
+<arg>${resposta.json()}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.427930" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Empresa criada com sucesso: ${mensagem}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.427930" elapsed="0.001000"/>
+</kw>
+<arg>${dados}</arg>
+<status status="PASS" start="2025-07-22T01:16:39.296512" elapsed="0.133420"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Empresa cadastrada com sucesso.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.429932" elapsed="0.000612"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:37.364138" elapsed="2.066406"/>
+</test>
+<test id="s1-t2" name="Teste - Criar Company - Sem Token (403)" line="21">
+<kw name="Criar Sessao Sem Autenticacao">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.433128" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.433128" elapsed="0.000000"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:39.434134" level="INFO">Creating Session using : alias=develop_no_auth, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop_no_auth</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:39.433128" elapsed="0.001006"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:39.432128" elapsed="0.002006"/>
+</kw>
+<kw name="Gerar Dados Empresa Valida">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.435128" level="INFO">${sufixo} = 1201</msg>
+<var>${sufixo}</var>
+<arg>str(random.randint(1000,9999))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.435128" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.436131" level="INFO">${cnpj} = 64857238000153</msg>
+<var>${cnpj}</var>
+<arg>'648572380001' + str(random.randint(10,99))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.436131" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.437130" level="INFO">${email} = empresa1201@teste.com</msg>
+<var>${email}</var>
+<arg>empresa${sufixo}@teste.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.436131" elapsed="0.000999"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.438127" level="INFO">${telefone} = 95370431982341</msg>
+<var>${telefone}</var>
+<arg>'9' + ''.join([str(random.randint(0,9)) for _ in range(13)])</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.437130" elapsed="0.000997"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.438127" level="INFO">${empresa} = Companhia Trem 1201</msg>
+<var>${empresa}</var>
+<arg>Companhia Trem ${sufixo}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.438127" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.439129" level="INFO">&amp;{dados} = { corporateName=Companhia Trem 1201 | registerCompany=64857238000153 | mail=empresa1201@teste.com | matriz=Teste | responsibleContact=Pedro Jose | telephone=95370431982341 | serviceDescription=Testes ...</msg>
+<var>&amp;{dados}</var>
+<arg>corporateName=${empresa}</arg>
+<arg>registerCompany=${cnpj}</arg>
+<arg>mail=${email}</arg>
+<arg>matriz=Teste</arg>
+<arg>responsibleContact=Pedro Jose</arg>
+<arg>telephone=${telefone}</arg>
+<arg>serviceDescription=Testes</arg>
+<arg>address[0].zipCode=04777001</arg>
+<arg>address[0].city=São Paulo</arg>
+<arg>address[0].state=SP</arg>
+<arg>address[0].district=Rua das Flores</arg>
+<arg>address[0].street=Avenida Interlagos</arg>
+<arg>address[0].number=4245879682</arg>
+<arg>address[0].complement=de 4503 ao fim - lado ímpar</arg>
+<arg>address[0].country=Brasil</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.438127" elapsed="0.001002"/>
+</kw>
+<return>
+<value>${dados}</value>
+<status status="PASS" start="2025-07-22T01:16:39.440126" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-22T01:16:39.440126" level="INFO">${dados} = {'corporateName': 'Companhia Trem 1201', 'registerCompany': '64857238000153', 'mail': 'empresa1201@teste.com', 'matriz': 'Teste', 'responsibleContact': 'Pedro Jose', 'telephone': '95370431982341', 'se...</msg>
+<var>${dados}</var>
+<status status="PASS" start="2025-07-22T01:16:39.434134" elapsed="0.005992"/>
+</kw>
+<kw name="Enviar Dados da Empresa Esperando Falha 403">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:39.567745" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/company/ 
+ path_url=/api/company/ 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '537'} 
+ body=b'{"corporateName": "Companhia Trem 1201", "registerCompany": "64857238000153", "mail": "empresa1201@teste.com", "matriz": "Teste", "responsibleContact": "Pedro Jose", "telephone": "95370431982341", "serviceDescription": "Testes", "address[0].zipCode": "04777001", "address[0].city": "S\\u00e3o Paulo", "address[0].state": "SP", "address[0].district": "Rua das Flores", "address[0].street": "Avenida Interlagos", "address[0].number": "4245879682", "address[0].complement": "de 4503 ao fim - lado \\u00edmpar", "address[0].country": "Brasil"}' 
+ </msg>
+<msg time="2025-07-22T01:16:39.568813" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/company/ 
+ status=403, reason=Forbidden 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '33', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:36 GMT', 'Etag': 'W/"21-kOzJ7XpAEH2I+7m/1Mm7EpcituE"', 'X-Powered-By': 'Express'} 
+ body={"errors":["No token provided."]} 
+ </msg>
+<msg time="2025-07-22T01:16:39.568813" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:39.569764" level="INFO">${resposta} = &lt;Response [403]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop_no_auth</arg>
+<arg>/company/</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=403</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.441126" elapsed="0.128638"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.570764" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resposta.status_code}</arg>
+<arg>403</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.569764" elapsed="0.001000"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.571764" level="INFO">${mensagem} = {'errors': ['No token provided.']}</msg>
+<var>${mensagem}</var>
+<arg>${resposta.json()}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.570764" elapsed="0.001000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Erro 403: ${mensagem}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.572762" elapsed="0.000592"/>
+</kw>
+<arg>${dados}</arg>
+<status status="PASS" start="2025-07-22T01:16:39.440126" elapsed="0.133228"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>No token provided.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.574071" elapsed="0.000528"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:39.431115" elapsed="0.143484"/>
+</test>
+<test id="s1-t3" name="Teste - Criar Company - Nome em Branco (400)" line="27">
+<kw name="Realizar Login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.578866" level="INFO">${body} = {'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<var>${body}</var>
+<arg>mail=sysadmin@qacoders.com</arg>
+<arg>password=1234@Test</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.577866" elapsed="0.001000"/>
+</kw>
+<kw name="Criar Sessao Inicial">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:39.579871" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.578866" elapsed="0.001005"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:39.579871" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:39.579871" elapsed="0.000997"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:39.578866" elapsed="0.002002"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:40.354908" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '58'} 
+ body=b'{"mail": "sysadmin@qacoders.com", "password": "1234@Test"}' 
+ </msg>
+<msg time="2025-07-22T01:16:40.354908" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/login 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '1334', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:36 GMT', 'Etag': 'W/"536-HTtpP2yO6x8RvJmJMa1yMlVS/qw"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!","user":{"_id":"685c78dff2e5bdf57706dac8","fullName":"Qa-Coders-SYSADMIN","mail":"sysadmin@qacoders.com","password":"$2b$10$VzNYgm3dBAO4W.Tld.1fV.cv809daCmrUcar.YbpQRYfm5hCTiQw6","accessProfile":"SYSADMIN","cpf":"11111111111","status":true,"audit":[{"registeredBy":{"userId":"111111111111111111","userLogin":"sysadmin@qacoders.com"},"registrationDate":"quarta-feira, 25/06/2025, 19:31:58 BRT","registrationNumber":"01","companyId":"Qa.Coders","_id":"685c78dff2e5bdf57706dac9"}],"__v":0},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTcsImV4cCI6MTc1MzI0NDE5N30.cX90kWXhQdqgnu5OzQpcDpPK2SrlyrPSmdrJvTHKwTU"} 
+ </msg>
+<msg time="2025-07-22T01:16:40.354908" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:40.357342" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/login</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:39.580868" elapsed="0.776474"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resposta}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.357342" elapsed="0.001049"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.360391" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<arg>${resposta.json()["token"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.358391" elapsed="0.002000"/>
+</kw>
+<return>
+<value>${token}</value>
+<status status="PASS" start="2025-07-22T01:16:40.360391" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-22T01:16:40.361390" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<status status="PASS" start="2025-07-22T01:16:39.577866" elapsed="0.783524"/>
+</kw>
+<kw name="Criar Sessao Autenticada">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.365355" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWV...</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<arg>Authorization=${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.363397" elapsed="0.001958"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:40.367342" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTcsImV4cCI6MTc1MzI0NDE5N30.cX90kWXhQdqgnu5OzQpcDpPK2SrlyrPSmdrJvTHKwTU'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:40.365355" elapsed="0.002988"/>
+</kw>
+<arg>${token}</arg>
+<status status="PASS" start="2025-07-22T01:16:40.362345" elapsed="0.005998"/>
+</kw>
+<kw name="Gerar Dados Empresa Valida">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.371356" level="INFO">${sufixo} = 7208</msg>
+<var>${sufixo}</var>
+<arg>str(random.randint(1000,9999))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.370348" elapsed="0.001008"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.373343" level="INFO">${cnpj} = 64857238000176</msg>
+<var>${cnpj}</var>
+<arg>'648572380001' + str(random.randint(10,99))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.372339" elapsed="0.001004"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.375391" level="INFO">${email} = empresa7208@teste.com</msg>
+<var>${email}</var>
+<arg>empresa${sufixo}@teste.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.374339" elapsed="0.001052"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.377354" level="INFO">${telefone} = 96560802482453</msg>
+<var>${telefone}</var>
+<arg>'9' + ''.join([str(random.randint(0,9)) for _ in range(13)])</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.376391" elapsed="0.000963"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.379390" level="INFO">${empresa} = Companhia Trem 7208</msg>
+<var>${empresa}</var>
+<arg>Companhia Trem ${sufixo}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.378396" elapsed="0.001946"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.382351" level="INFO">&amp;{dados} = { corporateName=Companhia Trem 7208 | registerCompany=64857238000176 | mail=empresa7208@teste.com | matriz=Teste | responsibleContact=Pedro Jose | telephone=96560802482453 | serviceDescription=Testes ...</msg>
+<var>&amp;{dados}</var>
+<arg>corporateName=${empresa}</arg>
+<arg>registerCompany=${cnpj}</arg>
+<arg>mail=${email}</arg>
+<arg>matriz=Teste</arg>
+<arg>responsibleContact=Pedro Jose</arg>
+<arg>telephone=${telefone}</arg>
+<arg>serviceDescription=Testes</arg>
+<arg>address[0].zipCode=04777001</arg>
+<arg>address[0].city=São Paulo</arg>
+<arg>address[0].state=SP</arg>
+<arg>address[0].district=Rua das Flores</arg>
+<arg>address[0].street=Avenida Interlagos</arg>
+<arg>address[0].number=4245879682</arg>
+<arg>address[0].complement=de 4503 ao fim - lado ímpar</arg>
+<arg>address[0].country=Brasil</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.380342" elapsed="0.002009"/>
+</kw>
+<return>
+<value>${dados}</value>
+<status status="PASS" start="2025-07-22T01:16:40.382351" elapsed="0.001000"/>
+</return>
+<msg time="2025-07-22T01:16:40.383351" level="INFO">${dados} = {'corporateName': 'Companhia Trem 7208', 'registerCompany': '64857238000176', 'mail': 'empresa7208@teste.com', 'matriz': 'Teste', 'responsibleContact': 'Pedro Jose', 'telephone': '96560802482453', 'se...</msg>
+<var>${dados}</var>
+<status status="PASS" start="2025-07-22T01:16:40.370348" elapsed="0.013003"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${dados}</arg>
+<arg>corporateName=</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.384346" elapsed="0.000995"/>
+</kw>
+<kw name="Enviar Dados da Empresa Esperando 400">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:40.510395" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/company/ 
+ path_url=/api/company/ 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTcsImV4cCI6MTc1MzI0NDE5N30.cX90kWXhQdqgnu5OzQpcDpPK2SrlyrPSmdrJvTHKwTU', 'Content-Length': '518'} 
+ body=b'{"corporateName": "", "registerCompany": "64857238000176", "mail": "empresa7208@teste.com", "matriz": "Teste", "responsibleContact": "Pedro Jose", "telephone": "96560802482453", "serviceDescription": "Testes", "address[0].zipCode": "04777001", "address[0].city": "S\\u00e3o Paulo", "address[0].state": "SP", "address[0].district": "Rua das Flores", "address[0].street": "Avenida Interlagos", "address[0].number": "4245879682", "address[0].complement": "de 4503 ao fim - lado \\u00edmpar", "address[0].country": "Brasil"}' 
+ </msg>
+<msg time="2025-07-22T01:16:40.510395" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/company/ 
+ status=400, reason=Bad Request 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '56', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:37 GMT', 'Etag': 'W/"38-btTAxaZceTeatE5H3MHlEizLOrc"', 'X-Powered-By': 'Express'} 
+ body={"error":["O campo 'Nome da empresa' é obrigatório."]} 
+ </msg>
+<msg time="2025-07-22T01:16:40.510395" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:40.511419" level="INFO">${resposta} = &lt;Response [400]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/company/</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=400</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.393338" elapsed="0.118081"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.512394" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resposta.status_code}</arg>
+<arg>400</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.511419" elapsed="0.000975"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.512394" level="INFO">${mensagem} = {'error': ["O campo 'Nome da empresa' é obrigatório."]}</msg>
+<var>${mensagem}</var>
+<arg>${resposta.json()}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.512394" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Erro 400: ${mensagem}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.513393" elapsed="0.000000"/>
+</kw>
+<arg>${dados}</arg>
+<status status="PASS" start="2025-07-22T01:16:40.387346" elapsed="0.126047"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>O campo 'Nome da empresa' é obrigatório.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.513393" elapsed="0.001002"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:39.576867" elapsed="0.937528"/>
+</test>
+<test id="s1-t4" name="Teste - Criar Company - Nome Acima de 100 Caracteres (400)" line="35">
+<kw name="Realizar Login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.516591" level="INFO">${body} = {'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<var>${body}</var>
+<arg>mail=sysadmin@qacoders.com</arg>
+<arg>password=1234@Test</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.516457" elapsed="0.000134"/>
+</kw>
+<kw name="Criar Sessao Inicial">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:40.516591" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.516591" elapsed="0.000000"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:40.516591" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:40.516591" elapsed="0.001037"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:40.516591" elapsed="0.001037"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:41.247931" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '58'} 
+ body=b'{"mail": "sysadmin@qacoders.com", "password": "1234@Test"}' 
+ </msg>
+<msg time="2025-07-22T01:16:41.247931" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/login 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '1334', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:37 GMT', 'Etag': 'W/"536-nd1E5lquwYl489Hyokye0+M5fn4"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!","user":{"_id":"685c78dff2e5bdf57706dac8","fullName":"Qa-Coders-SYSADMIN","mail":"sysadmin@qacoders.com","password":"$2b$10$VzNYgm3dBAO4W.Tld.1fV.cv809daCmrUcar.YbpQRYfm5hCTiQw6","accessProfile":"SYSADMIN","cpf":"11111111111","status":true,"audit":[{"registeredBy":{"userId":"111111111111111111","userLogin":"sysadmin@qacoders.com"},"registrationDate":"quarta-feira, 25/06/2025, 19:31:58 BRT","registrationNumber":"01","companyId":"Qa.Coders","_id":"685c78dff2e5bdf57706dac9"}],"__v":0},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTgsImV4cCI6MTc1MzI0NDE5OH0.o6ENTpr0yE4wgLrkjbCl1LCxtYIz0WTU-A6wKEtpHgo"} 
+ </msg>
+<msg time="2025-07-22T01:16:41.247931" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:41.249925" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/login</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:40.517628" elapsed="0.733299"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resposta}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.250927" elapsed="0.001036"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.253963" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<arg>${resposta.json()["token"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.251963" elapsed="0.002000"/>
+</kw>
+<return>
+<value>${token}</value>
+<status status="PASS" start="2025-07-22T01:16:41.253963" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-22T01:16:41.254963" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<status status="PASS" start="2025-07-22T01:16:40.515394" elapsed="0.739569"/>
+</kw>
+<kw name="Criar Sessao Autenticada">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.257274" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWV...</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<arg>Authorization=${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.257274" elapsed="0.000000"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:41.259275" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTgsImV4cCI6MTc1MzI0NDE5OH0.o6ENTpr0yE4wgLrkjbCl1LCxtYIz0WTU-A6wKEtpHgo'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:41.258275" elapsed="0.001000"/>
+</kw>
+<arg>${token}</arg>
+<status status="PASS" start="2025-07-22T01:16:41.256229" elapsed="0.004047"/>
+</kw>
+<kw name="Gerar Dados Empresa Valida">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.262275" level="INFO">${sufixo} = 8715</msg>
+<var>${sufixo}</var>
+<arg>str(random.randint(1000,9999))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.261275" elapsed="0.001000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.264277" level="INFO">${cnpj} = 64857238000138</msg>
+<var>${cnpj}</var>
+<arg>'648572380001' + str(random.randint(10,99))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.263276" elapsed="0.001001"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.265275" level="INFO">${email} = empresa8715@teste.com</msg>
+<var>${email}</var>
+<arg>empresa${sufixo}@teste.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.264277" elapsed="0.000998"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.266275" level="INFO">${telefone} = 96542737946432</msg>
+<var>${telefone}</var>
+<arg>'9' + ''.join([str(random.randint(0,9)) for _ in range(13)])</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.265275" elapsed="0.001000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.268233" level="INFO">${empresa} = Companhia Trem 8715</msg>
+<var>${empresa}</var>
+<arg>Companhia Trem ${sufixo}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.267270" elapsed="0.000963"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.271278" level="INFO">&amp;{dados} = { corporateName=Companhia Trem 8715 | registerCompany=64857238000138 | mail=empresa8715@teste.com | matriz=Teste | responsibleContact=Pedro Jose | telephone=96542737946432 | serviceDescription=Testes ...</msg>
+<var>&amp;{dados}</var>
+<arg>corporateName=${empresa}</arg>
+<arg>registerCompany=${cnpj}</arg>
+<arg>mail=${email}</arg>
+<arg>matriz=Teste</arg>
+<arg>responsibleContact=Pedro Jose</arg>
+<arg>telephone=${telefone}</arg>
+<arg>serviceDescription=Testes</arg>
+<arg>address[0].zipCode=04777001</arg>
+<arg>address[0].city=São Paulo</arg>
+<arg>address[0].state=SP</arg>
+<arg>address[0].district=Rua das Flores</arg>
+<arg>address[0].street=Avenida Interlagos</arg>
+<arg>address[0].number=4245879682</arg>
+<arg>address[0].complement=de 4503 ao fim - lado ímpar</arg>
+<arg>address[0].country=Brasil</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.268233" elapsed="0.003045"/>
+</kw>
+<return>
+<value>${dados}</value>
+<status status="PASS" start="2025-07-22T01:16:41.271278" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-22T01:16:41.272272" level="INFO">${dados} = {'corporateName': 'Companhia Trem 8715', 'registerCompany': '64857238000138', 'mail': 'empresa8715@teste.com', 'matriz': 'Teste', 'responsibleContact': 'Pedro Jose', 'telephone': '96542737946432', 'se...</msg>
+<var>${dados}</var>
+<status status="PASS" start="2025-07-22T01:16:41.261275" elapsed="0.010997"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.273226" level="INFO">${nome_longo} = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</msg>
+<var>${nome_longo}</var>
+<arg>'A' * 101</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.273226" elapsed="0.000000"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${dados}</arg>
+<arg>corporateName=${nome_longo}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.274226" elapsed="0.000000"/>
+</kw>
+<kw name="Enviar Dados da Empresa Esperando 400">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:41.399647" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/company/ 
+ path_url=/api/company/ 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTgsImV4cCI6MTc1MzI0NDE5OH0.o6ENTpr0yE4wgLrkjbCl1LCxtYIz0WTU-A6wKEtpHgo', 'Content-Length': '619'} 
+ body=b'{"corporateName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "registerCompany": "64857238000138", "mail": "empresa8715@teste.com", "matriz": "Teste", "responsibleContact": "Pedro Jose", "telephone": "96542737946432", "serviceDescription": "Testes", "address[0].zipCode": "04777001", "address[0].city": "S\\u00e3o Paulo", "address[0].state": "SP", "address[0].district": "Rua das Flores", "address[0].street": "Avenida Interlagos", "address[0].number": "4245879682", "address[0].complement": "de 4503 ao fim - lado \\u00edmpar", "address[0].country": "Brasil"}' 
+ </msg>
+<msg time="2025-07-22T01:16:41.400696" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/company/ 
+ status=400, reason=Bad Request 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '75', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:38 GMT', 'Etag': 'W/"4b-GbqsGuslshXBcYoZAzpiyLto1xQ"', 'X-Powered-By': 'Express'} 
+ body={"error":["O campo 'Nome da empresa' deve ter no máximo 100 caracteres."]} 
+ </msg>
+<msg time="2025-07-22T01:16:41.400696" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:41.401639" level="INFO">${resposta} = &lt;Response [400]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/company/</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=400</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.276226" elapsed="0.125413"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.402638" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resposta.status_code}</arg>
+<arg>400</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.402638" elapsed="0.000000"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.404637" level="INFO">${mensagem} = {'error': ["O campo 'Nome da empresa' deve ter no máximo 100 caracteres."]}</msg>
+<var>${mensagem}</var>
+<arg>${resposta.json()}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.403637" elapsed="0.001000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Erro 400: ${mensagem}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.404637" elapsed="0.000000"/>
+</kw>
+<arg>${dados}</arg>
+<status status="PASS" start="2025-07-22T01:16:41.275230" elapsed="0.130409"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>O campo 'Nome da empresa' deve ter no máximo 100 caracteres.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.405639" elapsed="0.001001"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:40.515394" elapsed="0.891246"/>
+</test>
+<test id="s1-t5" name="Teste - Criar Company - Campo CNPJ Vazio (400)" line="44">
+<kw name="Realizar Login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.410638" level="INFO">${body} = {'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<var>${body}</var>
+<arg>mail=sysadmin@qacoders.com</arg>
+<arg>password=1234@Test</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.410638" elapsed="0.000000"/>
+</kw>
+<kw name="Criar Sessao Inicial">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:41.411640" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.411640" elapsed="0.000000"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:41.412639" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:41.412639" elapsed="0.000998"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:41.410638" elapsed="0.002999"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:42.250912" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '58'} 
+ body=b'{"mail": "sysadmin@qacoders.com", "password": "1234@Test"}' 
+ </msg>
+<msg time="2025-07-22T01:16:42.250912" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/login 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '1334', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:38 GMT', 'Etag': 'W/"536-MtBQ8nydMqKsLNBV6kj/9JYPH14"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!","user":{"_id":"685c78dff2e5bdf57706dac8","fullName":"Qa-Coders-SYSADMIN","mail":"sysadmin@qacoders.com","password":"$2b$10$VzNYgm3dBAO4W.Tld.1fV.cv809daCmrUcar.YbpQRYfm5hCTiQw6","accessProfile":"SYSADMIN","cpf":"11111111111","status":true,"audit":[{"registeredBy":{"userId":"111111111111111111","userLogin":"sysadmin@qacoders.com"},"registrationDate":"quarta-feira, 25/06/2025, 19:31:58 BRT","registrationNumber":"01","companyId":"Qa.Coders","_id":"685c78dff2e5bdf57706dac9"}],"__v":0},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTksImV4cCI6MTc1MzI0NDE5OX0.12mx40nbPhKHJD6UOyVTbwYgzXeGYF7qs6kXVSxZrm4"} 
+ </msg>
+<msg time="2025-07-22T01:16:42.251911" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:42.254869" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/login</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:41.413637" elapsed="0.841232"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resposta}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.255868" elapsed="0.001004"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.260871" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<arg>${resposta.json()["token"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.257868" elapsed="0.003003"/>
+</kw>
+<return>
+<value>${token}</value>
+<status status="PASS" start="2025-07-22T01:16:42.260871" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-22T01:16:42.261868" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20...</msg>
+<var>${token}</var>
+<status status="PASS" start="2025-07-22T01:16:41.409639" elapsed="0.852229"/>
+</kw>
+<kw name="Criar Sessao Autenticada">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.263874" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWV...</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<arg>Authorization=${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.263874" elapsed="0.000000"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:42.264872" level="INFO">Creating Session using : alias=develop, url=https://api-chips.qacoders.dev.br/api/, headers={'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTksImV4cCI6MTc1MzI0NDE5OX0.12mx40nbPhKHJD6UOyVTbwYgzXeGYF7qs6kXVSxZrm4'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>develop</arg>
+<arg>${baseUrl}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-07-22T01:16:42.264872" elapsed="0.000990"/>
+</kw>
+<arg>${token}</arg>
+<status status="PASS" start="2025-07-22T01:16:42.262869" elapsed="0.002993"/>
+</kw>
+<kw name="Gerar Dados Empresa Valida">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.268862" level="INFO">${sufixo} = 2935</msg>
+<var>${sufixo}</var>
+<arg>str(random.randint(1000,9999))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.267863" elapsed="0.000999"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.268862" level="INFO">${cnpj} = 64857238000172</msg>
+<var>${cnpj}</var>
+<arg>'648572380001' + str(random.randint(10,99))</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.268862" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.269857" level="INFO">${email} = empresa2935@teste.com</msg>
+<var>${email}</var>
+<arg>empresa${sufixo}@teste.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.269857" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.270857" level="INFO">${telefone} = 99796747192305</msg>
+<var>${telefone}</var>
+<arg>'9' + ''.join([str(random.randint(0,9)) for _ in range(13)])</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.269857" elapsed="0.001000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.270857" level="INFO">${empresa} = Companhia Trem 2935</msg>
+<var>${empresa}</var>
+<arg>Companhia Trem ${sufixo}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.270857" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.274864" level="INFO">&amp;{dados} = { corporateName=Companhia Trem 2935 | registerCompany=64857238000172 | mail=empresa2935@teste.com | matriz=Teste | responsibleContact=Pedro Jose | telephone=99796747192305 | serviceDescription=Testes ...</msg>
+<var>&amp;{dados}</var>
+<arg>corporateName=${empresa}</arg>
+<arg>registerCompany=${cnpj}</arg>
+<arg>mail=${email}</arg>
+<arg>matriz=Teste</arg>
+<arg>responsibleContact=Pedro Jose</arg>
+<arg>telephone=${telefone}</arg>
+<arg>serviceDescription=Testes</arg>
+<arg>address[0].zipCode=04777001</arg>
+<arg>address[0].city=São Paulo</arg>
+<arg>address[0].state=SP</arg>
+<arg>address[0].district=Rua das Flores</arg>
+<arg>address[0].street=Avenida Interlagos</arg>
+<arg>address[0].number=4245879682</arg>
+<arg>address[0].complement=de 4503 ao fim - lado ímpar</arg>
+<arg>address[0].country=Brasil</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.271861" elapsed="0.003003"/>
+</kw>
+<return>
+<value>${dados}</value>
+<status status="PASS" start="2025-07-22T01:16:42.275866" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-22T01:16:42.276864" level="INFO">${dados} = {'corporateName': 'Companhia Trem 2935', 'registerCompany': '64857238000172', 'mail': 'empresa2935@teste.com', 'matriz': 'Teste', 'responsibleContact': 'Pedro Jose', 'telephone': '99796747192305', 'se...</msg>
+<var>${dados}</var>
+<status status="PASS" start="2025-07-22T01:16:42.266864" elapsed="0.010000"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${dados}</arg>
+<arg>registerCompany=</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.277866" elapsed="0.000000"/>
+</kw>
+<kw name="Enviar Dados da Empresa Esperando 400">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-07-22T01:16:42.417494" level="INFO">POST Request : url=https://api-chips.qacoders.dev.br/api/company/ 
+ path_url=/api/company/ 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODVjNzhkZmYyZTViZGY1NzcwNmRhYzgiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRWek5ZZ20zZEJBTzRXLlRsZC4xZlYuY3Y4MDlkYUNtclVjYXIuWWJwUVJZZm01aENUaVF3NiIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoicXVhcnRhLWZlaXJhLCAyNS8wNi8yMDI1LCAxOTozMTo1OCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4NWM3OGRmZjJlNWJkZjU3NzA2ZGFjOSJ9XSwiX192IjowLCJpYXQiOjE3NTMxNTc3OTksImV4cCI6MTc1MzI0NDE5OX0.12mx40nbPhKHJD6UOyVTbwYgzXeGYF7qs6kXVSxZrm4', 'Content-Length': '523'} 
+ body=b'{"corporateName": "Companhia Trem 2935", "registerCompany": "", "mail": "empresa2935@teste.com", "matriz": "Teste", "responsibleContact": "Pedro Jose", "telephone": "99796747192305", "serviceDescription": "Testes", "address[0].zipCode": "04777001", "address[0].city": "S\\u00e3o Paulo", "address[0].state": "SP", "address[0].district": "Rua das Flores", "address[0].street": "Avenida Interlagos", "address[0].number": "4245879682", "address[0].complement": "de 4503 ao fim - lado \\u00edmpar", "address[0].country": "Brasil"}' 
+ </msg>
+<msg time="2025-07-22T01:16:42.417494" level="INFO">POST Response : url=https://api-chips.qacoders.dev.br/api/company/ 
+ status=400, reason=Bad Request 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '56', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 22 Jul 2025 04:16:39 GMT', 'Etag': 'W/"38-zCPlfK8koP/AMZNtgC5hq9pmjAY"', 'X-Powered-By': 'Express'} 
+ body={"error":["O campo 'CNPJ' da empresa é obrigatório."]} 
+ </msg>
+<msg time="2025-07-22T01:16:42.418495" level="INFO">C:\Users\QA\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1099: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-chips.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-07-22T01:16:42.420501" level="INFO">${resposta} = &lt;Response [400]&gt;</msg>
+<var>${resposta}</var>
+<arg>develop</arg>
+<arg>/company/</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=400</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.279869" elapsed="0.140632"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.422499" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resposta.status_code}</arg>
+<arg>400</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.421499" elapsed="0.001000"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-07-22T01:16:42.425066" level="INFO">${mensagem} = {'error': ["O campo 'CNPJ' da empresa é obrigatório."]}</msg>
+<var>${mensagem}</var>
+<arg>${resposta.json()}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.423496" elapsed="0.001570"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Erro 400: ${mensagem}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.426066" elapsed="0.001002"/>
+</kw>
+<arg>${dados}</arg>
+<status status="PASS" start="2025-07-22T01:16:42.278861" elapsed="0.149208"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>O campo 'CNPJ' da empresa é obrigatório.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-22T01:16:42.430070" elapsed="0.002995"/>
+</kw>
+<status status="PASS" start="2025-07-22T01:16:41.408638" elapsed="1.025427"/>
+</test>
+<doc>Testes criação de company com Sucesso e Casos de Excessão</doc>
+<status status="PASS" start="2025-07-22T01:16:36.759654" elapsed="5.680415"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="5" fail="0" skip="0" id="s1" name="Criar Company">Criar Company</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
