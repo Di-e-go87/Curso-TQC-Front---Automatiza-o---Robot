@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<<<<<<< HEAD
 <robot generator="Robot 7.1.1 (Python 3.12.4 on win32)" generated="2025-08-04T20:41:16.619258" rpa="false" schemaversion="5">
 <suite id="s1" name="Criar Company" source="D:\Teste - Automatizado - Robot - TQC\Tests\criar_company.robot">
 <test id="s1-t1" name="Criar nova empresa com Sucesso (201)" line="13">
@@ -1026,13 +1027,227 @@
 <statistics>
 <total>
 <stat pass="5" fail="0" skip="0">All Tests</stat>
+=======
+<robot generator="Robot 7.1.1 (Python 3.12.4 on win32)" generated="2025-08-19T21:12:10.902555" rpa="false" schemaversion="5">
+<suite id="s1" name="CriarDepartamento" source="D:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot">
+<test id="s1-t1" name="Cenário 1:Criar Departamento" line="60">
+<kw name="Abrir Site">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:11.514968" level="INFO">Opening browser 'edge' to base url 'https://shogun.qacoders.dev.br/login'.</msg>
+<msg time="2025-08-19T21:12:11.864682" level="WARN">Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_139_WINDOWS)</msg>
+<arg>${URL}</arg>
+<arg>edge</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-19T21:12:11.513936" elapsed="6.167774"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-19T21:12:17.682708" elapsed="0.221979"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-19T21:12:18.906557" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-19T21:12:17.905698" elapsed="1.000859"/>
+</kw>
+<status status="PASS" start="2025-08-19T21:12:11.512935" elapsed="7.393622"/>
+</kw>
+<kw name="Preencher Email E Senha">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:18.908963" level="INFO">Typing text 'sysadmin@qacoders.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:18.907690" elapsed="0.279230"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:19.187917" level="INFO">Typing text '1234@Test' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:19.186920" elapsed="0.147060"/>
+</kw>
+<status status="PASS" start="2025-08-19T21:12:18.907555" elapsed="0.426425"/>
+</kw>
+<kw name="Clicar No Botao Entrar">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:19.336083" level="INFO">Clicking button 'id=login'.</msg>
+<arg>${BOTAO_ENTRAR}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:19.336083" elapsed="0.146568"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-19T21:12:21.483761" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-19T21:12:19.483649" elapsed="2.000112"/>
+</kw>
+<status status="PASS" start="2025-08-19T21:12:19.334989" elapsed="2.148772"/>
+</kw>
+<kw name="Clicar em Cadastros">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//span[normalize-space(text())='Cadastros']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-19T21:12:21.484798" elapsed="0.081722"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:21.566520" level="INFO">Clicking element 'xpath=//span[normalize-space(text())='Cadastros']'.</msg>
+<arg>xpath=//span[normalize-space(text())='Cadastros']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:21.566520" elapsed="0.252521"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-19T21:12:22.819515" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-19T21:12:21.819041" elapsed="1.000474"/>
+</kw>
+<status status="PASS" start="2025-08-19T21:12:21.483761" elapsed="1.335754"/>
+</kw>
+<kw name="Criar Departamento">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=Departamento</arg>
+<arg>40s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-19T21:12:22.820516" elapsed="0.028042"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:22.849558" level="INFO">Clicking element 'id=Departamento'.</msg>
+<arg>id=Departamento</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:22.849558" elapsed="0.124588"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-19T21:12:24.974844" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-19T21:12:22.974146" elapsed="2.000698"/>
+</kw>
+<status status="PASS" start="2025-08-19T21:12:22.819515" elapsed="2.155329"/>
+</kw>
+<kw name="Novo Cadastro">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[@id="Novo Cadastro"]</arg>
+<arg>40s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-19T21:12:24.975846" elapsed="0.034092"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:25.010939" level="INFO">Clicking element 'xpath=//button[@id="Novo Cadastro"]'.</msg>
+<arg>xpath=//button[@id="Novo Cadastro"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:25.010939" elapsed="0.162660"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-19T21:12:27.174885" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-19T21:12:25.173599" elapsed="2.001286"/>
+</kw>
+<status status="PASS" start="2025-08-19T21:12:24.974844" elapsed="2.200041"/>
+</kw>
+<kw name="Nome Departamento">
+<kw name="Generate Random String" owner="String">
+<msg time="2025-08-19T21:12:27.176884" level="INFO">${rand} = BNFOP</msg>
+<var>${rand}</var>
+<arg>5</arg>
+<arg>ABCDEFGHIJKLMNOPQRSTUVWXYZ</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2025-08-19T21:12:27.175884" elapsed="0.001000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-19T21:12:27.177886" level="INFO">${nome} = Operações BNFOP</msg>
+<var>${nome}</var>
+<arg>Operações ${rand}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-19T21:12:27.177886" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=departmentName</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-19T21:12:27.178884" elapsed="0.060749"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:27.240633" level="INFO">Clicking element 'id=departmentName'.</msg>
+<arg>id=departmentName</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:27.239633" elapsed="0.126798"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:27.367426" level="INFO">Typing text 'Operações BNFOP' into text field 'id=departmentName'.</msg>
+<arg>id=departmentName</arg>
+<arg>${nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-19T21:12:27.367426" elapsed="0.204296"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-19T21:12:27.573717" level="INFO">Nome gerado: Operações BNFOP</msg>
+<arg>Nome gerado: ${nome}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-19T21:12:27.572722" elapsed="0.000995"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-19T21:12:28.574539" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-19T21:12:27.573717" elapsed="1.000822"/>
+</kw>
+<status status="PASS" start="2025-08-19T21:12:27.175884" elapsed="1.398655"/>
+</kw>
+<kw name="Selecionar Centro de Custo">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=Centro de Custo</arg>
+<arg>20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-19T21:12:28.575541" elapsed="0.074687"/>
+</kw>
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2025-08-19T21:12:28.650228" level="INFO">Selecting options from selection list 'id=Centro de Custo' by label Saude.</msg>
+<msg time="2025-08-19T21:12:29.051602" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-23.png"&gt;&lt;img src="selenium-screenshot-23.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-19T21:12:29.051602" level="FAIL">NoSuchElementException: Message: Could not locate element with visible text: Saude; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+</msg>
+<arg>id=Centro de Custo</arg>
+<arg>Saude</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="FAIL" start="2025-08-19T21:12:28.650228" elapsed="0.406372">NoSuchElementException: Message: Could not locate element with visible text: Saude; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+</status>
+</kw>
+<status status="FAIL" start="2025-08-19T21:12:28.574539" elapsed="0.482061">NoSuchElementException: Message: Could not locate element with visible text: Saude; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+</status>
+</kw>
+<kw name="Salvar Cadastro">
+<status status="NOT RUN" start="2025-08-19T21:12:29.058157" elapsed="0.000000"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-19T21:12:29.059122" elapsed="2.768498"/>
+</kw>
+<status status="FAIL" start="2025-08-19T21:12:11.512557" elapsed="20.315063">NoSuchElementException: Message: Could not locate element with visible text: Saude; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+</status>
+</test>
+<status status="FAIL" start="2025-08-19T21:12:10.904553" elapsed="20.925079"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+>>>>>>> e46098c628023dae0531718d4a85fcb5fa2a674e
 </total>
 <tag>
 </tag>
 <suite>
+<<<<<<< HEAD
 <stat pass="5" fail="0" skip="0" id="s1" name="Criar Company">Criar Company</stat>
 </suite>
 </statistics>
 <errors>
+=======
+<stat pass="0" fail="1" skip="0" id="s1" name="CriarDepartamento">CriarDepartamento</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-08-19T21:12:11.864682" level="WARN">Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_139_WINDOWS)</msg>
+>>>>>>> e46098c628023dae0531718d4a85fcb5fa2a674e
 </errors>
 </robot>
