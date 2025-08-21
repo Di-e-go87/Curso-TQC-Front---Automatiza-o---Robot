@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.1.1 (Python 3.12.4 on win32)" generated="2025-08-19T20:43:33.403119" rpa="false" schemaversion="5">
+<suite id="s1" name="CriarDepartamento" source="d:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot">
+<test id="s1-t1" name="✅ Melhorias que fiz:" line="561">
+<status status="FAIL" start="2025-08-19T20:43:35.731448" elapsed="0.005000">Test cannot be empty.</status>
+</test>
+<status status="FAIL" start="2025-08-19T20:43:33.428534" elapsed="2.327914"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="CriarDepartamento">CriarDepartamento</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-08-19T20:43:33.193383" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 397: Creating keyword 'Abrir Site' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-08-19T20:43:33.200385" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 406: Creating keyword 'Preencher Email E Senha' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-08-19T20:43:33.203387" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 410: Creating keyword 'Clicar No Botao Entrar' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-08-19T20:43:33.205608" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 419: Creating keyword 'Clicar em Cadastros' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-08-19T20:43:33.300827" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 424: Creating keyword 'Criar Departamento' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-08-19T20:43:33.320390" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 429: Creating keyword 'Novo Cadastro' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-08-19T20:43:33.328390" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 445: Creating keyword 'Selecionar Centro de Custo' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-08-19T20:43:33.333391" level="ERROR">Error in file 'd:\Teste Front - Automatizado - Robot - TQC\Test\CriarDepartamento.robot' on line 450: Creating keyword 'Salvar Cadastro' failed: Keyword with same name defined multiple times.</msg>
+</errors>
+</robot>
